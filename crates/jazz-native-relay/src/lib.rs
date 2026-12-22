@@ -66,7 +66,9 @@ const NATIVE_RELAY_FOREGROUND_COMMAND_MAX_BYTES: usize = 1024 * 1024;
 const DIRECT_FOREGROUND_RUNTIME_TOKEN: u64 = u64::MAX;
 /// Trusted platform admission carries schema and validated claims, but must
 /// remain bounded independently of the generic peer-frame budget.
-const NATIVE_RELAY_ADMISSION_MAX_BYTES: usize = 1024 * 1024;
+/// Spicy: the payload carries a schema per shipped migration, so 1 MiB is
+/// about twenty migrations.
+const NATIVE_RELAY_ADMISSION_MAX_BYTES: usize = 16 * 1024 * 1024;
 
 /// Codec-owned commands accepted by the native relay C ABI.
 ///
